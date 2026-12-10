@@ -142,13 +142,6 @@ The `0x4000` bit (SIGTERM) moved from `SigIgn` to `SigCgt`, which confirms at th
 - **Checking signal masks** (`grep Sig /proc/<pid>/status`) is now part of my checklist for any service that won't stop cleanly.
 - **Graceful shutdown as a default:** any long-running service should handle SIGTERM explicitly rather than relying on default behaviour.
 
-## Setup issues encountered
-
-| Error | Cause | Fix |
-|---|---|---|
-| `Unit lab01.service not found` | Unit file was not in `/etc/systemd/system/` | Moved it there, then ran `systemctl daemon-reload` |
-| `Executable path specifies a directory: /usr/bin/python3` | Trailing `/` after the python3 path in `ExecStart=` | Removed the slash; verified with `grep ExecStart` |
-
 ## Insight
 
 - `systemctl stop` is a two-step process: a polite SIGTERM, then a SIGKILL after `TimeoutStopSec`. SIGKILL can't be caught or ignored.
