@@ -1,5 +1,5 @@
 ---
-title: Incident 01 - Service ignores SIGTERM, systemctl stop hangs for 90 seconds
+title: "Incident 01: Service ignores SIGTERM"
 description: Description
 pubDate: 2026-12-09
 tags: ["linux", "systemd", "signals", "troubleshooting"]
