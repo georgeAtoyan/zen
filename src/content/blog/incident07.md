@@ -91,7 +91,7 @@ while True:
 +       os.fsync(f.fileno())
 ```
 
-One large ```fsync`` takes longer than one small one, but it replaces 1,000 of them. Every ```fsync``` has a fixed cost, and the script now pays it once and not 1,000 times.
+One large ```fsync``` takes longer than one small one, but it replaces 1,000 of them. Every ```fsync``` has a fixed cost, and the script now pays it once and not 1,000 times.
 
 **Trade-off**: if the server loses power, up to 1,000 recent writes can be lost. That can be acceptable for logs, but not for data such as payments.
 
